@@ -1,0 +1,73 @@
+/*
+
+ * protocol.h
+
+ *
+
+ * Client header file
+
+ * Definitions, constants and function prototypes for the client
+
+ */
+
+
+
+#ifndef PROTOCOL_H_
+
+#define PROTOCOL_H_
+
+
+
+// Shared application parameters
+
+#define SERVER_PORT_DEFAULT 56700
+
+#define BUFFER_SIZE 512  // Buffer size for messages
+
+
+
+/* Status codes */
+
+#define STATUS_SUCCESS 0
+
+#define STATUS_CITY_UNAVAILABLE 1
+
+#define STATUS_INVALID_REQUEST 2
+
+
+
+/* Weather request: client --> server */
+
+typedef struct {
+
+  char type;    // 't','h','w','p'
+
+  char city[64];  // null-terminated
+
+} weather_request_t;
+
+
+
+/* Weather response: server --> client */
+
+typedef struct {
+
+  unsigned int status; // network-order when serialized
+
+  char type;      // echo of request type
+
+  float value;     // weather value
+
+} weather_response_t;
+
+
+
+/* Prototypes */
+
+int send_all(int sock, const void *buf, int len);
+
+int recv_all(int sock, void *buf, int len);
+
+
+
+#endif /* PROTOCOL_H_ */

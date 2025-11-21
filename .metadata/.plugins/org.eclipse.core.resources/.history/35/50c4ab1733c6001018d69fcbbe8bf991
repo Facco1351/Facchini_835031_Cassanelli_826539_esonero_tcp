@@ -1,0 +1,83 @@
+/*
+
+ * protocol.h
+
+ *
+
+ * Server header file
+
+ * Definitions, constants and function prototypes for the server
+
+ */
+
+
+
+#ifndef PROTOCOL_H_
+
+#define PROTOCOL_H_
+
+
+
+// Shared application parameters
+
+#define SERVER_PORT_DEFAULT 56700
+
+#define BUFFER_SIZE 512
+
+#define QUEUE_SIZE 5
+
+
+
+/* Status codes */
+
+#define STATUS_SUCCESS 0
+
+#define STATUS_CITY_UNAVAILABLE 1
+
+#define STATUS_INVALID_REQUEST 2
+
+
+
+/* Request and response structs */
+
+typedef struct {
+
+  char type;
+
+  char city[64];
+
+} weather_request_t;
+
+
+
+typedef struct {
+
+  unsigned int status;
+
+  char type;
+
+  float value;
+
+} weather_response_t;
+
+
+
+/* Function prototypes */
+
+int send_all(int sock, const void *buf, int len);
+
+int recv_all(int sock, void *buf, int len);
+
+
+
+float get_temperature(void);
+
+float get_humidity(void);
+
+float get_wind(void);
+
+float get_pressure(void);
+
+
+
+#endif /* PROTOCOL_H_ */

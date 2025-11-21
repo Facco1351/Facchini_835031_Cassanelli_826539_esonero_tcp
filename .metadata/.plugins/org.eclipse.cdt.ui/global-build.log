@@ -1,0 +1,300 @@
+16:01:49 **** Build of configuration Debug for project client-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:01:49 **** Build of configuration Debug for project server-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:04:50 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:04:50 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:04:54 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:04:54 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:04:55 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:04:55 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:04:58 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:04:59 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+Cannot run program "make": Launching failed
+
+Error: Program "make" not found in PATH
+PATH=[C:/Program Files/Java/jdk-23/bin/server;C:/Program Files/Java/jdk-23/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\apache-maven-3.9.9\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files\doxygen\bin;C:\Users\facch\AppData\Local\Programs\Python\Launcher\;C:\Users\facch\AppData\Local\Microsoft\WindowsApps;C:\Users\facch\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files (x86)\Tesseract-OCR;C:\Users\facch\AppData\Roaming\npm;C:\Program Files\heroku\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.2\bin;;C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.1.2\bin;;;C:\Users\facch\Desktop;]
+16:13:04 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:13:05 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:13:15 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:13:15 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:13:53 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:13:54 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:15:22 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:15:23 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:18:24 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:18:24 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:18:51 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:18:52 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:18:55 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:18:55 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:20:12 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+16:20:13 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:25:06 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:25:07 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:49:08 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:49:10 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:49:13 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:49:13 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:49:18 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:49:19 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:50:26 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:50:27 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:56:58 **** Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:56:59 **** Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:57:03 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:57:04 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:57:30 **** Clean-only build of configuration Debug for project client-project ****
+make clean 
+rm -rf ./src/main.d ./src/main.o
+process_begin: CreateProcess(NULL, rm -rf ./src/main.d ./src/main.o, ...) failed.
+make (e=2): Impossibile trovare il file specificato.
+rm -rf 
+
+make: [src/subdir.mk:28: clean-src] Error 2 (ignored)
+process_begin: CreateProcess(NULL, rm -rf, ...) failed.
+make (e=2): Impossibile trovare il file specificato.
+
+make: [makefile:49: clean] Error 2 (ignored)
+' '
+17:57:31 **** Clean-only build of configuration Debug for project server-project ****
+make clean 
+rm -rf ./src/main.d ./src/main.o
+process_begin: CreateProcess(NULL, rm -rf ./src/main.d ./src/main.o, ...) failed.
+rm -rf 
+make (e=2): Impossibile trovare il file specificato.
+
+make: [src/subdir.mk:28: clean-src] Error 2 (ignored)
+process_begin: CreateProcess(NULL, rm -rf, ...) failed.
+make (e=2): Impossibile trovare il file specificato.
+
+make: [makefile:49: clean] Error 2 (ignored)
+' '
+17:57:31 **** Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:57:31 **** Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:57:57 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+17:57:57 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+18:00:24 **** Clean-only build of configuration Debug for project client-project ****
+make clean 
+rm -rf ./src/main.d ./src/main.o
+process_begin: CreateProcess(NULL, rm -rf ./src/main.d ./src/main.o, ...) failed.
+rm -rf 
+make (e=2): Impossibile trovare il file specificato.
+
+make: [src/subdir.mk:28: clean-src] Error 2 (ignored)
+process_begin: CreateProcess(NULL, rm -rf, ...) failed.
+make (e=2): Impossibile trovare il file specificato.
+
+make: [makefile:49: clean] Error 2 (ignored)
+' '
+18:00:24 **** Clean-only build of configuration Debug for project server-project ****
+make clean 
+rm -rf ./src/main.d ./src/main.o
+process_begin: CreateProcess(NULL, rm -rf ./src/main.d ./src/main.o, ...) failed.
+make (e=2): Impossibile trovare il file specificato.
+rm -rf 
+
+make: [src/subdir.mk:28: clean-src] Error 2 (ignored)
+process_begin: CreateProcess(NULL, rm -rf, ...) failed.
+make (e=2): Impossibile trovare il file specificato.
+
+make: [makefile:49: clean] Error 2 (ignored)
+' '
+18:00:24 **** Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+18:00:24 **** Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+18:05:31 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+18:05:31 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+18:05:33 **** Incremental Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+18:05:33 **** Incremental Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+18:08:05 **** Clean-only build of configuration Debug for project client-project ****
+make clean 
+rm -rf ./src/main.d ./src/main.o
+process_begin: CreateProcess(NULL, rm -rf ./src/main.d ./src/main.o, ...) failed.
+rm -rf 
+make (e=2): Impossibile trovare il file specificato.
+
+make: [src/subdir.mk:28: clean-src] Error 2 (ignored)
+process_begin: CreateProcess(NULL, rm -rf, ...) failed.
+make (e=2): Impossibile trovare il file specificato.
+
+make: [makefile:49: clean] Error 2 (ignored)
+' '
+18:08:05 **** Clean-only build of configuration Debug for project server-project ****
+make clean 
+rm -rf ./src/main.d ./src/main.o
+process_begin: CreateProcess(NULL, rm -rf ./src/main.d ./src/main.o, ...) failed.
+rm -rf 
+make (e=2): Impossibile trovare il file specificato.
+
+make: [src/subdir.mk:28: clean-src] Error 2 (ignored)
+process_begin: CreateProcess(NULL, rm -rf, ...) failed.
+make (e=2): Impossibile trovare il file specificato.
+
+make: [makefile:49: clean] Error 2 (ignored)
+' '
+18:08:05 **** Build of configuration Debug for project client-project ****
+make all 
+make: Nothing to be done for 'all'.
+18:08:05 **** Build of configuration Debug for project server-project ****
+make all 
+make: Nothing to be done for 'all'.
+18:11:00 **** Clean-only build of configuration Debug for project client-project ****
+rm -rf 
+18:11:00 **** Clean-only build of configuration Debug for project server-project ****
+rm -rf 
+Info: Nothing to build for client-project
+Info: Nothing to build for server-project
+Info: Nothing to build for client-project
+Info: Nothing to build for server-project
+Info: Nothing to build for client-project
+Info: Nothing to build for server-project
+Info: Nothing to build for client-project
+Info: Nothing to build for server-project
+Info: Nothing to build for client-project
+Info: Nothing to build for server-project
+Info: Nothing to build for client-project
+Info: Nothing to build for server-project
+Info: Nothing to build for client-project
+Info: Nothing to build for server-project
+18:20:26 **** Clean-only build of configuration Debug for project client-project ****
+rm -rf 
+18:20:26 **** Clean-only build of configuration Debug for project server-project ****
+rm -rf 
+Info: Nothing to build for client-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project
+Info: Nothing to build for server-project

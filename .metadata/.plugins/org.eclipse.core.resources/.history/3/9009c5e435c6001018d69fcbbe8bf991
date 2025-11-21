@@ -1,0 +1,115 @@
+#if defined(WIN32) || defined(_WIN32)
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#pragma comment(lib, "wsock32.lib")
+#else
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <arpa/inet.h>
+#include <unistd.h>
+#include <string.h>
+#endif
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+
+#include "protocol.h"
+
+#if defined(WIN32) || defined(_WIN32)
+#define CLOSE_SOCKET closesocket
+#else
+#define CLOSE_SOCKET close
+#endif
+
+int send_all(int sock, const void *buf, int len) {
+    const char *p = buf;
+    int total = 0;
+    while (total < len) {
+        int s = send(sock, p + total, len - total, 0);
+        if (s <= 0) return s;
+        total += s;
+    }
+    return total;
+}
+
+int recv_all(int sock, void *buf, int len) {
+    char *p = buf;
+    int total = 0;
+    while (total < len) {
+        int r = recv(sock, p + total, len - total, 0);
+        if (r <= 0) return r;
+        total += r;
+    }
+    return total;
+}
+
+int main(int argc, char *argv[]) {
+    if (argc != 3) {
+        printf("Usage: %s <server_ip> <city>\n", argv[0]);
+        return 1;
+    }
+
+    char *server_ip = argv[1];
+    char *city = argv[2];
+
+#if defined(WIN32) || defined(_WIN32)
+    WSADATA wsa_data;
+    if (WSAStartup(MAKEWORD(2,2), &wsa_data) != 0) {
+        printf("WSAStartup failed\n");
+        return 1;
+    }
+#endif
+
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) { perror("socket"); return 1; }
+
+    struct sockaddr_in addr;
+    memset(&addr,0,sizeof(addr));
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(SERVER_PORT);
+    if (inet_pton(AF_INET, server_ip, &addr.sin_addr) <= 0) {
+        perror("inet_pton");
+        CLOSE_SOCKET(sock);
+        return 1;
+    }
+
+    if (connect(sock, (struct sockaddr*)&addr, sizeof(addr)) < 0) {
+        perror("connect");
+        CLOSE_SOCKET(sock);
+        return 1;
+    }
+
+    weather_request_t req;
+    req.type = 't'; // esempio: richiesta temperatura
+    snprintf(req.city, sizeof(req.city), "%s", city);
+
+    if (send_all(sock, &req, sizeof(req)) != sizeof(req)) {
+        printf("Errore invio richiesta\n");
+        CLOSE_SOCKET(sock);
+        return 1;
+    }
+
+    weather_response_t resp;
+    if (recv_all(sock, &resp, sizeof(resp)) != sizeof(resp)) {
+        printf("Errore ricezione risposta\n");
+        CLOSE_SOCKET(sock);
+        return 1;
+    }
+
+    if (resp.status == STATUS_SUCCESS) {
+        printf("Valore richiesto (%c) per %s: %.2f\n", resp.type, city, resp.value);
+    } else if (resp.status == STATUS_INVALID_REQUEST) {
+        printf("Richiesta invalida\n");
+    } else if (resp.status == STATUS_CITY_UNAVAILABLE) {
+        printf("Città non disponibile\n");
+    }
+
+    CLOSE_SOCKET(sock);
+
+#if defined(WIN32) || defined(_WIN32)
+    WSACleanup();
+#endif
+
+    return 0;
+}

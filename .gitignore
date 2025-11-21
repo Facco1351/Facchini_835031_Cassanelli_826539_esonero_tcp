@@ -1,0 +1,6 @@
+# Eclipse
+.metadata/
+*.tmp
+*.bak
+*.swp
+*.swo

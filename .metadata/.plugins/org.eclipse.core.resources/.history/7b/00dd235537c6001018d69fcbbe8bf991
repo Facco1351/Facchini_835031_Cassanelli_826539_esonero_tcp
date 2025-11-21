@@ -1,0 +1,176 @@
+#if defined(WIN32) || defined(_WIN32)
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#pragma comment(lib, "wsock32.lib")
+#else
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <arpa/inet.h>
+#include <unistd.h>
+#include <string.h>
+#endif
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+#include <time.h>
+
+#include "protocol.h"
+
+#if defined(WIN32) || defined(_WIN32)
+#define CLOSE_SOCKET closesocket
+#else
+#define CLOSE_SOCKET close
+#endif
+
+// Funzioni di invio/ricezione completi
+int send_all(int sock, const void *buf, int len) {
+    const char *p = buf;
+    int total = 0;
+    while (total < len) {
+        int s = send(sock, p + total, len - total, 0);
+        if (s <= 0) return s;
+        total += s;
+    }
+    return total;
+}
+
+int recv_all(int sock, void *buf, int len) {
+    char *p = buf;
+    int total = 0;
+    while (total < len) {
+        int r = recv(sock, p + total, len - total, 0);
+        if (r <= 0) return r;
+        total += r;
+    }
+    return total;
+}
+
+// Funzioni per generare valori casuali
+float random_float(float a, float b) {
+    return a + (b - a) * (rand() / (float)RAND_MAX);
+}
+
+float get_temperature() { return random_float(-10, 40); }
+float get_humidity()    { return random_float(20, 100); }
+float get_wind()        { return random_float(0, 100); }
+float get_pressure()    { return random_float(950, 1050); }
+
+// Funzione per rimuovere spazi iniziali/finali
+void trim(char *s) {
+    while (*s == ' ') memmove(s, s+1, strlen(s));
+    int n = strlen(s);
+    while (n > 0 && s[n-1] == ' ') s[--n] = 0;
+}
+
+// Lista città supportate
+int is_city(const char *c) {
+    const char *L[] = {"bari","roma","milano","napoli","torino","palermo","genova","bologna","firenze","venezia","molfetta","bisceglie",0};
+    char x[64];
+    strncpy(x, c, 63); x[63]=0;
+    for (char *p=x; *p; p++) *p=tolower(*p);
+    trim(x);
+    for (int i=0; L[i]; i++)
+        if (!strcmp(x, L[i])) return 1;
+    return 0;
+}
+
+int main() {
+#if defined(WIN32) || defined(_WIN32)
+    WSADATA wsa_data;
+    if (WSAStartup(MAKEWORD(2,2), &wsa_data) != 0) {
+        printf("WSAStartup failed\n");
+        return 1;
+    }
+#endif
+
+    srand(time(NULL));
+
+    int server_sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (server_sock < 0) {
+        perror("socket");
+        return 1;
+    }
+
+    struct sockaddr_in addr;
+    memset(&addr,0,sizeof(addr));
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(SERVER_PORT);
+    addr.sin_addr.s_addr = INADDR_ANY;
+
+    if (bind(server_sock, (struct sockaddr*)&addr, sizeof(addr)) < 0) {
+        perror("bind");
+        CLOSE_SOCKET(server_sock);
+        return 1;
+    }
+
+    if (listen(server_sock, QUEUE_SIZE) < 0) {
+        perror("listen");
+        CLOSE_SOCKET(server_sock);
+        return 1;
+    }
+
+    printf("Server in ascolto sulla porta %d\n", SERVER_PORT);
+
+    while (1) {
+        struct sockaddr_in client_addr;
+        socklen_t clen = sizeof(client_addr);
+        int client_sock = accept(server_sock, (struct sockaddr*)&client_addr, &clen);
+        if (client_sock < 0) continue;
+
+        char ip[16];
+		#if defined(WIN32) || defined(_WIN32)
+        		strcpy(ip, inet_ntoa(client_addr.sin_addr));
+		#else
+				inet_ntop(AF_INET, &client_addr.sin_addr, ip, sizeof(ip));
+		#endif
+
+        weather_request_t req;
+        if (recv_all(client_sock, &req, sizeof(req)) != sizeof(req)) {
+            CLOSE_SOCKET(client_sock);
+            continue;
+        }
+
+        char city[64]; strncpy(city, req.city, 63); city[63]=0; trim(city);
+        printf("Richiesta '%c %s' dal client %s\n", req.type, city, ip);
+
+        weather_response_t resp;
+        memset(&resp,0,sizeof(resp));
+
+        char t = tolower(req.type);
+        if (!(t=='t'||t=='h'||t=='w'||t=='p') || city[0]==0) {
+            resp.status = STATUS_INVALID_REQUEST;
+            send_all(client_sock, &resp, sizeof(resp));
+            CLOSE_SOCKET(client_sock);
+            continue;
+        }
+
+        if (!is_city(city)) {
+            resp.status = STATUS_CITY_UNAVAILABLE;
+            send_all(client_sock, &resp, sizeof(resp));
+            CLOSE_SOCKET(client_sock);
+            continue;
+        }
+
+        float value = 0;
+        if (t=='t') value = get_temperature();
+        if (t=='h') value = get_humidity();
+        if (t=='w') value = get_wind();
+        if (t=='p') value = get_pressure();
+
+        resp.status = STATUS_SUCCESS;
+        resp.type = t;
+        resp.value = value;
+
+        send_all(client_sock, &resp, sizeof(resp));
+        CLOSE_SOCKET(client_sock);
+    }
+
+    CLOSE_SOCKET(server_sock);
+
+#if defined(WIN32) || defined(_WIN32)
+    WSACleanup();
+#endif
+
+    return 0;
+}

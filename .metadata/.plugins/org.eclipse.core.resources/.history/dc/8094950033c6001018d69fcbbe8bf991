@@ -1,0 +1,403 @@
+/*
+
+ * main.c
+
+ *
+
+ * TCP Server - Template for Computer Networks assignment
+
+ *
+
+ * This file contains the boilerplate code for a TCP server
+
+ * portable across Windows, Linux and macOS.
+
+ */
+
+
+
+#if defined WIN32
+
+#include <winsock.h>
+
+#else
+
+#include <string.h>
+
+#include <unistd.h>
+
+#include <sys/types.h>
+
+#include <sys/socket.h>
+
+#include <arpa/inet.h>
+
+#include <netinet/in.h>
+
+#include <netdb.h>
+
+#define closesocket close
+
+#endif
+
+
+
+#include <stdio.h>
+
+#include <stdlib.h>
+
+#include <ctype.h>
+
+#include <time.h>
+
+#include <stdint.h>
+
+#include "protocol.h"
+
+
+
+#define NO_ERROR 0
+
+
+
+void clearwinsock() {
+
+#if defined WIN32
+
+ WSACleanup();
+
+#endif
+
+}
+
+
+
+/* send_all / recv_all */
+
+int send_all(int sock, const void *buf, int len) {
+
+  const char *p = buf;
+
+  int tot = 0;
+
+  while (tot < len) {
+
+    int s = send(sock, p + tot, len - tot, 0);
+
+    if (s <= 0) return s;
+
+    tot += s;
+
+  }
+
+  return tot;
+
+}
+
+int recv_all(int sock, void *buf, int len) {
+
+  char *p = buf;
+
+  int tot = 0;
+
+  while (tot < len) {
+
+    int r = recv(sock, p + tot, len - tot, 0);
+
+    if (r <= 0) return r;
+
+    tot += r;
+
+  }
+
+  return tot;
+
+}
+
+
+
+/* Random value generation */
+
+static float rf(float a, float b) { return a + (b-a)*(rand()/(float)RAND_MAX); }
+
+float get_temperature(void){ return rf(-10,40); }
+
+float get_humidity(void){ return rf(20,100); }
+
+float get_wind(void){ return rf(0,100); }
+
+float get_pressure(void){ return rf(950,1050); }
+
+
+
+static void trim(char *s) {
+
+  while (*s==' ') memmove(s,s+1,strlen(s));
+
+  int n=strlen(s);
+
+  while (n>0 && s[n-1]==' ') s[--n]=0;
+
+}
+
+
+
+int is_city(const char *c) {
+
+  const char *L[]={
+
+    "bari","roma","milano","napoli","torino","palermo",
+
+    "genova","bologna","firenze","venezia","molfetta","bisceglie",0
+
+  };
+
+  char x[64];
+
+  strncpy(x,c,63); x[63]=0;
+
+  for(char *p=x;*p;p++) *p=tolower(*p);
+
+  trim(x);
+
+  for(int i=0;L[i];i++) if(!strcmp(x,L[i])) return 1;
+
+  return 0;
+
+}
+
+
+
+int main(int argc, char *argv[]) {
+
+
+
+#if defined WIN32
+
+ WSADATA wsa_data;
+
+ int result = WSAStartup(MAKEWORD(2,2), &wsa_data);
+
+ if (result != NO_ERROR) {
+
+  printf("Error at WSAStartup()\n");
+
+  return 0;
+
+ }
+
+#endif
+
+
+
+ // TODO: Implement server logic
+
+
+
+ srand(time(NULL));
+
+
+
+ int my_socket;
+
+
+
+ // TODO: Create socket
+
+ my_socket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+
+ if (my_socket < 0) {
+
+   printf("Errore creazione socket\n");
+
+   clearwinsock();
+
+   return 0;
+
+ }
+
+
+
+ // TODO: Configure server address
+
+ struct sockaddr_in server_addr;
+
+ memset(&server_addr, 0, sizeof(server_addr));
+
+ server_addr.sin_family = AF_INET;
+
+ server_addr.sin_port = htons(SERVER_PORT_DEFAULT);
+
+ server_addr.sin_addr.s_addr = INADDR_ANY;
+
+
+
+ // TODO: Bind socket
+
+ if (bind(my_socket, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
+
+   printf("Bind fallito\n");
+
+   closesocket(my_socket);
+
+   clearwinsock();
+
+   return 0;
+
+ }
+
+
+
+ // TODO: Set socket to listen
+
+ if (listen(my_socket, QUEUE_SIZE) < 0) {
+
+   printf("Listen fallito\n");
+
+   closesocket(my_socket);
+
+   clearwinsock();
+
+   return 0;
+
+ }
+
+
+
+ printf("Server in ascolto sulla porta %d\n", SERVER_PORT_DEFAULT);
+
+
+
+ // TODO: Implement connection acceptance loop
+
+ while (1) {
+
+   struct sockaddr_in caddr;
+
+   socklen_t clen = sizeof(caddr);
+
+   int cs = accept(my_socket, (struct sockaddr*)&caddr, &clen);
+
+   if (cs < 0) continue;
+
+
+
+   char ip[INET_ADDRSTRLEN];
+
+   inet_ntop(AF_INET, &caddr.sin_addr, ip, sizeof(ip));
+
+
+
+   weather_request_t req;
+
+   if (recv_all(cs, &req, sizeof(req)) != sizeof(req)) {
+
+     closesocket(cs);
+
+     continue;
+
+   }
+
+
+
+   char city[64];
+
+   strncpy(city, req.city, 63);
+
+   trim(city);
+
+
+
+   printf("Richiesta '%c %s' dal client ip %s\n", req.type, city, ip);
+
+
+
+   char t = tolower(req.type);
+
+   weather_response_t resp;
+
+   memset(&resp,0,sizeof(resp));
+
+
+
+   if (!(t=='t'||t=='h'||t=='w'||t=='p') || city[0]==0) {
+
+     unsigned int st = htonl(STATUS_INVALID_REQUEST);
+
+     memcpy(&resp.status,&st,4);
+
+     send_all(cs,&resp,sizeof(resp));
+
+     closesocket(cs);
+
+     continue;
+
+   }
+
+
+
+   if (!is_city(city)) {
+
+     unsigned int st = htonl(STATUS_CITY_UNAVAILABLE);
+
+     memcpy(&resp.status,&st,4);
+
+     send_all(cs,&resp,sizeof(resp));
+
+     closesocket(cs);
+
+     continue;
+
+   }
+
+
+
+   float v=0;
+
+   if (t=='t') v=get_temperature();
+
+   if (t=='h') v=get_humidity();
+
+   if (t=='w') v=get_wind();
+
+   if (t=='p') v=get_pressure();
+
+
+
+   unsigned int st = htonl(STATUS_SUCCESS);
+
+   memcpy(&resp.status,&st,4);
+
+   resp.type = t;
+
+
+
+   uint32_t bits;
+
+   memcpy(&bits,&v,4);
+
+   bits = htonl(bits);
+
+   memcpy(&resp.value,&bits,4);
+
+
+
+   send_all(cs,&resp,sizeof(resp));
+
+   closesocket(cs);
+
+ }
+
+
+
+ printf("Server terminated.\n");
+
+
+
+ closesocket(my_socket);
+
+ clearwinsock();
+
+ return 0;
+
+} // main end
