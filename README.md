@@ -3,6 +3,7 @@
 Repository per l'assegnazione della prima prova di esonero: client-server TCP.
 
 
+
 ## Descrizione
 
 Questo repository contiene la struttura base per lo sviluppo di un'applicazione client-server TCP in linguaggio C, utilizzando la libreria standard delle socket. Il codice è progettato per essere portabile su sistemi operativi **Windows**, **Linux** e **macOS**.
